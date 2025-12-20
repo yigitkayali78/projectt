@@ -165,11 +165,54 @@ public class Main {
     }
 
     public static int consecutiveLossDays(String comm) {
-        return 1234;
+        int commodityIndex=-1;
+        for(int i=0;i<commodities.length;i++){
+            if(commodities[i].equals(comm)){
+                commodityIndex=i;
+            }
+        }
+        if(commodityIndex==-1){
+            return -1;
+        }
+        int maxStreak=0;
+        int currentStreak=0;
+        for(int m=0;m<12;m++){
+            for(int d=1;d<=28;d++){
+                int dayIndex=d-1;
+                if(profitData[m][dayIndex][commodityIndex]<0){
+                    currentStreak+=1;
+                }else{
+                    currentStreak=0;
+                }
+                if(maxStreak<currentStreak){
+                    maxStreak=currentStreak;
+                }
+            }
+        }
+
+        return maxStreak;
     }
 
-    public static int daysAboveThreshold(String comm, int threshold) {
-        return 1234;
+    public static int daysAboveThreshold(String comm, int threshold){
+        int commodityIndex=-1;
+        for(int i=0;i<commodities.length;i++){
+            if(commodities[i].equals(comm)){
+                commodityIndex=i;
+            }
+        }
+        if(commodityIndex==-1){
+            return -1;
+        }
+        int dayAmount=0;
+        for(int m=0;m<12;m++){
+            for(int d=1;d<=28;d++){
+                int dayIndex=d-1;
+                if(profitData[m][dayIndex][commodityIndex]>threshold){
+                    dayAmount=dayAmount+1;
+                }
+            }
+        }
+        return dayAmount;
     }
 
     public static int biggestDailySwing(int month) {
