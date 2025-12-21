@@ -257,7 +257,7 @@ public class Main {
             }
         }
         if(commodityIndexC1==-1){
-            return "INVALİD_COMMODİTY";
+            return "INVALID_COMMODITY";
         }
         int commodityIndexC2=-1;
         for(int i=0;i<commodities.length;i++){
@@ -266,7 +266,7 @@ public class Main {
             }
         }
         if(commodityIndexC2==-1){
-            return "INVALID_COMMODİTY";
+            return "INVALID_COMMODITY";
         }
         int total1=0;
         int total2=0;
@@ -279,17 +279,37 @@ public class Main {
         }
         if(total1>total2){
             int x=total1-total2;
-            return c1 + "is better by" + x;
+            return c1 + " is better by " + x;
         }else if(total2>total1){
             int y=total2-total1;
-            return c2 + "is better by" + y;
+            return c2 + " is better by " + y;
         }else {
-            return "equal";
+            return "Equal";
         }
     }
 
     public static String bestWeekOfMonth(int month) {
-        return "DUMMY";
+            if (month < 0 || month > 11) {
+                return "INVALID_MONTH";
+            }
+
+            int bestWeek = -1;
+            int maxProfit = Integer.MIN_VALUE;
+            for (int w = 1; w <= 4; w++) {
+                int currentWeekProfit = 0;
+                int startDayIndex = (w - 1) * 7;
+                int endDayIndex = startDayIndex + 6;
+                for (int dayIndex = startDayIndex; dayIndex <= endDayIndex; dayIndex++) {
+                    for (int c = 0; c < commodities.length; c++) {
+                        currentWeekProfit += profitData[month][dayIndex][c];
+                    }
+                }
+                if (currentWeekProfit > maxProfit) {
+                    maxProfit = currentWeekProfit;
+                    bestWeek = w;
+                }
+            }
+            return "Week " + bestWeek;
     }
 
     public static void main(String[] args) {
