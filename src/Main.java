@@ -215,8 +215,29 @@ public class Main {
         return dayAmount;
     }
 
-    public static int biggestDailySwing(int month) {
-        return 1234;
+    public static int biggestDailySwing(int month){
+        if((month<0)||(month>11)){
+            return -99999;
+        }
+            int[]monthProfit=new int[28];
+            for(int d=1;d<=28;d++){
+                int total=0;
+                int dayIndex=d-1;
+                for(int c=0;c<commodities.length;c++){
+                    total=total+profitData[month][dayIndex][c];
+                }
+                monthProfit[dayIndex]=total;
+            }
+            int max=0;
+            for(int i=1;i<=27;i++){
+                int b= monthProfit[i]-monthProfit[i-1];
+                int a=Math.abs(b);
+                if(max<a){
+                    max=a;
+                }
+            }
+
+        return max;
     }
 
     public static String compareTwoCommodities(String c1, String c2) {
