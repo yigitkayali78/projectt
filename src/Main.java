@@ -15,38 +15,47 @@ public class Main {
     // ======== REQUIRED METHOD LOAD DATA (Students fill this) ========
     public static void loadData() {
         for(int i=0;i<months.length;i++){
-            File file=new File("Data_Files/"+months[i]+"text");
-            if(file.exists()){
+            Scanner sc= null;
                 try{
-                    Scanner sc=new Scanner(file);
-                    while(sc.hasNextLine()){
-                        String line=sc.nextLine().trim();
-                        if(line.isEmpty()) continue;
-                        String[] parts=line.split(",");
-                        if(parts.length!=3) continue;
-                        if(parts[0].equals("Day")) continue;
-                        int day=Integer.parseInt(parts[0]);
-                        int dayIndex=day-1;
-                        String commodityName=parts[1];
-                        int commodityIndex=-1;
-                        for(int m=0;m<commodities.length;m++){
-                            if(commodities[m].equals(commodityName)){
-                                commodityIndex=m;
-                                break;
-                            }
-                        }
-                        int profit=Integer.parseInt(parts[2]);
-                        if((dayIndex>=0)&&(dayIndex<28)&&(commodityIndex!=-1)){
-                            profitData[i][dayIndex][commodityIndex]=profit;
+                     sc=new Scanner(new java.io.File("Data_Files",months[i]+".txt"));
+                     if(sc.hasNextLine()) {
+                         sc.nextLine();
+                     }
+                     while (sc.hasNextLine()) {
+                             String line = sc.nextLine();
+                             if (line.trim().length()>0) {
+                                 String[] parts = line.split(",");
+                                 if(parts.length>=3) {
+                                     try {
+                                         if (parts.length != 3) continue;
+                                         if (parts[0].equals("Day")) continue;
+                                         int day = Integer.parseInt(parts[0]);
+                                         int dayIndex = day - 1;
+                                         String commodityName = parts[1];
+                                         int commodityIndex = -1;
+                                         for (int m = 0; m < commodities.length; m++) {
+                                             if (commodities[m].equals(commodityName)) {
+                                                 commodityIndex = m;
+                                                 break;
+                                             }
+                                         }
+                                         int profit = Integer.parseInt(parts[2]);
+                                         if ((dayIndex >= 0) && (dayIndex < 28) && (commodityIndex != -1)) {
+                                             profitData[i][dayIndex][commodityIndex] = profit;
 
-                        }
+                                         }
+                                     }catch (NumberFormatException e){
 
-                    }
-                    sc.close();
+                                     }
+                                 }
+                             }
+                     }
                 }catch(FileNotFoundException e){
-
+                    continue;
                 }
-            }
+                finally{
+                    if(sc != null) sc.close();
+                }
         }
     }
 
@@ -241,6 +250,25 @@ public class Main {
     }
 
     public static String compareTwoCommodities(String c1, String c2) {
+        int commodityIndex=-1;
+        for(int i=0;i<commodities.length;i++){
+            if(commodities[i].equals(c1)){
+                commodityIndex=i;
+            }
+        }
+        for(int i=0;i<commodities.length;i++){
+            if(commodities[i].equals(c2)){
+                commodityIndex=i;
+            }
+        }
+        int total1=0;
+        int total2=0;
+        for(int m=0;m<12;m++){
+            for(int d=1;d<=28;d++){
+
+
+            }
+        }
         return "DUMMY is better by 1234";
     }
 
