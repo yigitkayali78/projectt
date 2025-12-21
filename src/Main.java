@@ -1,7 +1,7 @@
 // Main.java — Students version
 import java.io.*;
 import java.util.*;
-
+//  my GitHub username is: yigitkayali78
 public class Main {
     static final int MONTHS = 12;
     static final int DAYS = 28;
@@ -13,6 +13,8 @@ public class Main {
 
 
     // ======== REQUIRED METHOD LOAD DATA (Students fill this) ========
+
+    // my GitHub username is: yigitkayali78
     public static void loadData() {
         for(int i=0;i<months.length;i++){
             Scanner sc= null;
@@ -61,6 +63,7 @@ public class Main {
 
     // ======== 10 REQUIRED METHODS (Students fill these) ========
 
+    // my GitHub username is: yigitkayali78
     public static String mostProfitableCommodityInMonth(int month) {
         if((month<0)||(month>11)){
             return "INVALID MONTH";
@@ -84,6 +87,7 @@ public class Main {
         return winnerCommodity;
     }
 
+    // my GitHub username is yigitkayali78
     public static int totalProfitOnDay(int month, int day) {
         if((month<0)||(month>11)||(day<1)||(day>28)){
             return -99999;
