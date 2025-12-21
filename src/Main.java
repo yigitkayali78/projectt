@@ -29,7 +29,7 @@ public class Main {
                                      try {
                                          if (parts.length != 3) continue;
                                          if (parts[0].equals("Day")) continue;
-                                         int day = Integer.parseInt(parts[0]);
+                                         int day = Integer.parseInt(parts[0].trim());
                                          int dayIndex = day - 1;
                                          String commodityName = parts[1];
                                          int commodityIndex = -1;
@@ -39,7 +39,7 @@ public class Main {
                                                  break;
                                              }
                                          }
-                                         int profit = Integer.parseInt(parts[2]);
+                                         int profit = Integer.parseInt(parts[2].trim());
                                          if ((dayIndex >= 0) && (dayIndex < 28) && (commodityIndex != -1)) {
                                              profitData[i][dayIndex][commodityIndex] = profit;
 
@@ -63,7 +63,7 @@ public class Main {
 
     public static String mostProfitableCommodityInMonth(int month) {
         if((month<0)||(month>11)){
-            return "INVLAİD MONTH";
+            return "INVALID MONTH";
         }
         int[]totals=new int[5];
         for(int d=0;d<28;d++){
@@ -152,7 +152,7 @@ public class Main {
             }
         }
         if(commIndex==-1){
-            return "INVALİD_COMMODİTY";
+            return "INVALID_COMMODİTY";
         }
         int[]bestMonth=new int[12];
         for(int m=0;m<months.length;m++){
@@ -250,26 +250,42 @@ public class Main {
     }
 
     public static String compareTwoCommodities(String c1, String c2) {
-        int commodityIndex=-1;
+        int commodityIndexC1=-1;
         for(int i=0;i<commodities.length;i++){
             if(commodities[i].equals(c1)){
-                commodityIndex=i;
+                commodityIndexC1=i;
             }
         }
+        if(commodityIndexC1==-1){
+            return "INVALİD_COMMODİTY";
+        }
+        int commodityIndexC2=-1;
         for(int i=0;i<commodities.length;i++){
             if(commodities[i].equals(c2)){
-                commodityIndex=i;
+                commodityIndexC2=i;
             }
+        }
+        if(commodityIndexC2==-1){
+            return "INVALID_COMMODİTY";
         }
         int total1=0;
         int total2=0;
         for(int m=0;m<12;m++){
             for(int d=1;d<=28;d++){
-
-
+            int dayIndex=d-1;
+            total1=total1+profitData[m][dayIndex][commodityIndexC1];
+            total2=total2+profitData[m][dayIndex][commodityIndexC2];
             }
         }
-        return "DUMMY is better by 1234";
+        if(total1>total2){
+            int x=total1-total2;
+            return c1 + "is better by" + x;
+        }else if(total2>total1){
+            int y=total2-total1;
+            return c2 + "is better by" + y;
+        }else {
+            return "equal";
+        }
     }
 
     public static String bestWeekOfMonth(int month) {
